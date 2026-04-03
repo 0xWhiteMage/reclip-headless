@@ -2,7 +2,9 @@
 
 A lean, self-hosted media downloader for video and audio links.
 
-It supports a web UI, but this fork is optimised for headless use so agents can fetch metadata or download media without needing a browser.
+This fork is optimised for headless use so agents can fetch metadata or download media without needing a browser.
+
+Public repo: https://github.com/0xWhiteMage/reclip-headless
 
 ## What it does
 
@@ -10,31 +12,32 @@ It supports a web UI, but this fork is optimised for headless use so agents can 
 - Fetch metadata first with an info command
 - Download as video or audio
 - Keep output files in a configurable download folder
-- Run either locally with Python/uv or in Docker
+- Run either locally with Python or in Docker
 
-## Recommended usage
+## Quick start
 
 ### Headless local use
 
 ```bash
-uv run --with flask --with yt-dlp python cli.py info "https://..."
-uv run --with flask --with yt-dlp python cli.py download "https://..." --format video
-uv run --with flask --with yt-dlp python cli.py download "https://..." --format audio
+python3 -m pip install -r requirements.txt
+python cli.py info "https://..."
+python cli.py download "https://..." --format video
+python cli.py download "https://..." --format audio
 ```
 
 ### Custom download folder
 
 ```bash
 RECLIP_DOWNLOAD_DIR=/path/to/downloads \
-uv run --with flask --with yt-dlp python cli.py download "https://..."
+python cli.py download "https://..."
 ```
 
 ### Docker
 
 ```bash
-docker build -t reclip .
-docker run --rm -it reclip info "https://..."
-docker run --rm -it reclip download "https://..." --format video
+docker build -t reclip-headless .
+docker run --rm -it reclip-headless info "https://..."
+docker run --rm -it reclip-headless download "https://..." --format video
 ```
 
 Mount a persistent download folder if needed:
@@ -43,7 +46,7 @@ Mount a persistent download folder if needed:
 docker run --rm -it \
   -e RECLIP_DOWNLOAD_DIR=/downloads \
   -v "$PWD/downloads:/downloads" \
-  reclip download "https://..."
+  reclip-headless download "https://..."
 ```
 
 ## Files to know
@@ -53,16 +56,18 @@ docker run --rm -it \
 - `app.py` — thin Flask web wrapper
 - `reclip.sh` — convenience launcher
 - `Dockerfile` — headless container image
+- `.github/workflows/ci.yml` — basic syntax and import checks
 
 ## Notes for AI agents
 
 - Prefer the CLI path for simple link handling
-- Avoid adding npm unless browser automation becomes necessary
 - Keep the repo lean and reusable
 - Use `RECLIP_DOWNLOAD_DIR` when you need predictable output paths
+- The local persistent copy lives at `/volume1/Hermes/home/.hermes/resources/reclip-headless`
 
-## Persistent copy
+## Development checks
 
-This repo is also preserved locally at:
-
-`/volume1/Hermes/home/.hermes/resources/reclip-headless`
+```bash
+python -m compileall -q .
+python -c "import cli, app, headless; print('imports-ok')"
+```
