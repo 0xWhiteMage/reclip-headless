@@ -6,6 +6,9 @@ This fork is optimised for headless use so agents can fetch metadata or download
 
 Public repo: https://github.com/0xWhiteMage/reclip-headless
 
+Original project: https://github.com/averygan/reclip
+Credit to the original ReClip repository and its author for the base project this fork builds on.
+
 ## What it does
 
 - Download videos from 1000+ supported sites via yt-dlp
